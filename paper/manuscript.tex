@@ -1,0 +1,435 @@
+\newcommand{\DoNotLoadEpstopdf}{}% All figures are native TikZ.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\hypersetup{pdftitle={Uniform Mono-Monostatic Polyhedral Shells},
+ pdfauthor={David S. Edgeley},pdfsubject={ORCID 0009-0005-9120-0802}}
+\title{Uniform Mono-Monostatic Polyhedral Shells}
+\author{David S. Edgeley\\[2pt]
+\small\href{https://orcid.org/0009-0005-9120-0802}{ORCID 0009-0005-9120-0802}}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can a convex polyhedron with mass uniformly distributed over its
+boundary have just one stable and one unstable equilibrium? We give
+integer examples with no other equilibria. For a reference shell with
+269 vertices, 534 facets and diameter $D$, we determine the exact
+fixed-shape centre radius, approximately $1.975\cdot10^{-7}D$.
+Recomputing the hull and surface centroid under simultaneous vertex
+errors gives a threshold of about $2.799\cdot10^{-9}D$. A uniform
+inward layer of any positive thickness up to $4.42\cdot10^{-8}D$
+also works with the exterior fixed.
+
+Other shells tolerate simultaneous vertex errors of
+$2.85\cdot10^{-6}D$ at 269 vertices and $1.05\cdot10^{-5}D$ at 331.
+At both sizes the ranking by centre clearance reverses the ranking
+by vertex tolerance. Separate examples attain 259 vertices and
+375 facets, giving $C^2(1,1)\le1266$. Finally, one rational
+8,368-facet polyhedron works for uniform volume, uniform surface
+area and every probability mixture of the two. In the input units
+it admits a centre ball of radius $1320/10^6$ about every mixture
+centroid and, separately, a tolerance greater than
+$1.003\cdot10^{-8}$ for independent parallel plane offsets. Integer arithmetic
+certifies the constructions.
+\end{abstract}
+
+\section{The mass law and the result}
+Let $P\subset\R^3$ be a full-dimensional compact convex polyhedron.
+Give its entire boundary constant mass per unit area, with no
+additional mass in the interior, along edges or at vertices. Its
+mass centre and diameter are
+\[
+ G=\frac{\int_{\partial P} x\,dA}{\int_{\partial P}dA},
+ \qquad D=\max_{x,y\in P}\norm{x-y}.
+\]
+Every supporting plane leaves boundary patches of positive area
+strictly on its inner side, so $G$ is interior.
+
+For an interior centre $g$, an equilibrium is a point $q\in\partial P$
+such that the plane through $q$ perpendicular to $q-g$ supports $P$.
+It is nondegenerate if its contact set is the face containing $q$ in
+its relative interior. Write $(S,H,U)$ for the numbers of nondegenerate
+facet, edge and vertex equilibria (stable, saddle and unstable).
+We require absence of degenerate equilibria as well as $(S,H,U)=(1,0,1)$
+for mono-monostaticity.
+
+\begin{theorem}\label{thm:main}
+Let $p_0,\ldots,p_{268}$ be the rows of the supplementary file
+\texttt{proof/control.xyz}, identified in Appendix~\ref{sec:replay}.
+Their convex hull has 269 vertices, 801 edges and 534 triangular
+facets. For $g=G$ its sole stable facet has labels $\{13,82,268\}$,
+its sole unstable vertex is $p_{268}$ and it has no saddle or
+degenerate equilibrium.
+\end{theorem}
+
+In particular a mono-monostatic polyhedral $2$-skeleton exists.
+In the notation of \cite[\S4]{DK}, this gives
+$C^2(1,1)\le 2(269+534-2)=1602$ for mechanical complexity.
+Section~\ref{sec:reduced} improves this to $1266$.
+Minimality remains open.
+
+\begin{figure}[htbp]
+\centering
+\input{views.tex}
+\caption{Two orthographic views of the reference shell. At left we
+look along the normal to the sole stable triangle (shaded). The
+ring marks the projected mass centre and the solid disc marks the sole
+unstable vertex. The second view shows the triangulation on the far
+side. Positions in this figure are rounded.}
+\end{figure}
+
+\paragraph{Context.}
+In three dimensions the four uniform skeleton measures are counting
+measure on vertices, length on edges, area on facets and volume in the
+body \cite[\S\S1.2,3.3]{BDKR}, \cite[Def.~2]{DK}. For equal vertex masses,
+Domokos and Kov\'acs reported a 21-point upper bound \cite[Thm.~1]{DK}.
+Duncan gave a 14-point example and a 24-vertex wire frame \cite[Thm.~1]{D}.
+For volume measure, L\'angi's approximation theorem gives existence
+\cite[Thm.~2 and Cor.~2]{L}, and Schettini
+Gherardini supplied explicit certificates \cite[Thm.~1.1 and \S4.4]{SG}.
+Those proofs use different moment equations. For example, coning a
+facet to a fixed interior point weights it by both its area and its
+support distance. The latter factor is absent here. We have found
+no previous explicit example for the uniform surface measure in
+the sources examined. Our claim concerns the specified construction,
+with historical priority left open.
+
+One obstruction applies to all four mass laws. A tetrahedron cannot
+admit both a monostable and a mono-unstable weighting, even allowing
+different centres \cite[Thm.~2]{ADDR}. Thus both the vertex and facet
+minima for the surface problem are at least five.
+
+\section{Finding the coordinates}\label{sec:search}
+The starting data were the 331 polar sites of
+\href{https://github.com/lefttosolve2/open-math-agents/pull/219957}{Interne52105110},
+in units of $2^{-26}$, from a search for a solid. We used these
+sites as the \emph{vertices} of a trial shell. We then allowed the
+vertices to move. No invariance of equilibrium counts under taking a
+polar or under a change of density is assumed.
+
+With provisional centre zero, consider both the vertex graph and the
+graph of the polar polyhedron. A facet with plane $\ip{n}{x}=h$,
+$h>0$, corresponds to the polar vertex $n/h$. For each site $x$
+other than a largest-norm root, select a neighbour $y$ with large
+\[
+ \frac{\ip{x}{y-x}}{\norm{y-x}}.
+\]
+A positive score blocks an unstable vertex. In the polar graph
+it blocks stability of the corresponding primal facet, since its
+plane foot $x/\norm{x}^2$ then violates the inequality for $y$.
+Freeze the selected pairs for each local optimisation.
+
+For a facet $abc$ with unit outward normal $n$, let $e$ point along
+$ab$ and $u$ point within the facet orthogonally away from $ab$, both
+of unit length. With $d$ the opposite vertex across $ab$, the local
+quantities to enlarge are $\ip{a}{e}$ for a selected vertex blocker,
+$\ip{a}{u}$ for a selected facet blocker, and $\ip{a-d}{n}$ for
+convexity. The initial sequential quadratic programme targeted
+$10^{-6}$ for these linearised quantities and minimised the squared
+norm of the linearised surface centroid plus a quadratic step penalty.
+It differentiated both areas and triangle centres, with backtracking
+on centroid and margin errors.
+
+Starting from the resulting 331-site shell, protect the equilibrium
+features and try deletions. Six deletions retained blockers directly.
+For later deletions, rebuild the hull and rank proposals by squared
+negative parts of the best scores in the two graphs, restricting
+targets to larger norms and penalising missing targets. Take
+nonadjacent batches, refit all surviving coordinates and reduce the
+batch size after failures. Successful refits left
+$313,307,301,295,289,288,285,278,275,273,271,270,269$ sites.
+The final list was rounded after multiplication by $10^{11}$.
+This account describes discovery. Only the final integers enter
+the following proof.
+
+\section{Verification of Theorem~\ref{thm:main}}
+\paragraph{The hull.}
+For an ordered triple $abc$ write $N=(b-a)\times(c-a)$. Retain only
+triangles for which $\ip{N}{x-a}<0$ at every other input point.
+Each is a full facet, with outward normal $N$. The reader tries each
+pair of labels $i<j$ and scans the remaining points for a third vertex,
+replacing its candidate whenever the new point is strictly above the
+current oriented plane. It retains only triples beginning at their least
+label, after the strict support check. If $ijk$ is a desired outward
+triangle, $k$ beats every other candidate by antisymmetry of the
+determinant and cannot subsequently be displaced.
+
+A strict triangle and one further point establish dimension three.
+Triangulating the whole boundary without adding vertices gives
+$2V-4$ triangles by Euler's formula and double counting edge
+incidences. Thus finding $534=2\cdot269-4$ distinct strict triangles
+proves completeness, extremality of all rows and triangularity of all
+facets. The two traversals of each edge are opposite. We obtain 801
+edges. Convex averaging over pairs of vertices gives
+$D^2=\max_{i<j}\norm{p_i-p_j}^2$.
+
+\paragraph{Contact tests.}
+We use local support conditions as in \cite[\S2]{SG} and
+\cite[\S\S2--4]{D}.
+For each directed side $ab$ in an outward triangle $abc$, set
+\begin{equation}\label{eq:flags}
+ B_{ab}(g)=\ip{b-a}{g-a},\qquad
+ I_{ab}(g)=\ip{N\times(b-a)}{g-a}.
+\end{equation}
+The triangle on the other side uses the reverse direction and its own
+outward normal. Assume all these tests are strict and $g$ is interior.
+\begin{itemize}
+\item A facet is stable exactly when all three $I$ are positive.
+The plane foot of $g$ then lies inside the triangle, since $N\times
+(b-a)$ is inward and unchanged scalar products result from projection.
+\item A vertex $a$ is unstable exactly when all outgoing $B_{ab}$
+are positive. This is strict support at $a$ by $a-g$ on each extreme
+ray of the tangent cone, hence on every nonzero vector of that cone.
+\item An edge is a saddle exactly when $B_{ab}, B_{ba}, I_{ab}, I_{ba}$
+are all positive. The first pair puts the line foot $q$ strictly between
+the endpoints. In the plane orthogonal to the edge, $q-g$ must be a
+positive combination of the two outward normals. Each inward side
+vector is orthogonal to its own normal and has negative product with
+the other by strict convexity across the edge. Its product with
+$q-g$ equals the negative of the corresponding $I$. This proves
+the remaining two tests in both directions.
+\end{itemize}
+Equality at a contact on a larger supporting face would force one of
+these side or endpoint products to vanish. Testing every sign also
+excludes such degeneracies.
+
+\paragraph{The area radicals.}
+For each triangle $f$ put $w_f=\norm{N_f}$, twice its area, and
+$b_f=(a+b+c)/3$. Then $G=\sum w_fb_f/\sum w_f$. Set
+\[
+ m_f=\left\lfloor\sqrt{2^{128}\ip{N_f}{N_f}}\right\rfloor,\qquad
+ M=\sum_f m_f,\qquad g_0=\frac{\sum_f m_fb_f}{M}.
+\]
+The omitted weights $2^{64}w_f-m_f$ lie in $[0,1)$. If any was
+omitted, $G$ is a convex combination of $g_0$ and a point in $P$
+with coefficient on the latter less than $F/M$, where $F=534$.
+Consequently $\norm{G-g_0}<DF/M$ in all cases.
+
+For a test $L(g)=\ip{v}{g-a}$ let $K=10^{24}$ and
+\[
+ J=\left\lfloor\frac{K|L(g_0)|}{D\norm v}\right\rfloor,\qquad
+ E_0=\lfloor KF/M\rfloor+1 .
+\]
+An integer square root after squaring and clearing denominators
+computes $J$. Whenever $J>E_0$ the sign at $g_0$ is correct at $G$,
+and the distance from $G$ to $L=0$, divided by $D$, lies strictly
+between $(J-E_0)/K$ and $(J+1+E_0)/K$. The same argument applies
+after adding a common rational translation to $G$ and $g_0$.
+
+\begin{proof}[Completion of the proof]
+On the specified rows all $534$ plane products with the outward
+normals are strictly negative. The $2\cdot801$ endpoint and
+$2\cdot801$ inward tests also all satisfy $J>E_0$. The complete
+lists passing the three contact rules are shown in the first row
+below. Appendix~\ref{sec:replay} identifies the reader for this computation.
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Centre & Stable triangles & Saddle edges & Unstable vertices\\
+\midrule
+$G$ & $\{13,82,268\}$ & none & $268$\\
+$G'$ of \eqref{eq:perturb} & $\{13,82,268\}$ & $\{31,33\}$ & $31,268$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This proves the stated signature independently of any index sum.
+\end{proof}
+
+\section{First loss for a fixed shape}
+Let $\rho$ be the infimum of distances from $G$ to interior centres
+at which strict mono-monostaticity fails. In general an individual
+test changing sign need not change the equilibrium counts. Here we
+can identify a decisive test. This is a form of internal robustness
+\cite[\S5]{DL}. We normalise by diameter and count a degenerate
+contact as loss of strictness.
+
+\begin{theorem}\label{thm:radius}
+For the reference shell, with $d=p_{33}-p_{31}$,
+\[
+ \rho=-\frac{\ip d{G-p_{31}}}{\norm d},\qquad
+ 197488562643055016 < 10^{24}\rho/D < 197488562643055019 .
+\]
+\end{theorem}
+\begin{proof}
+The reader finds $B_{31,33}(G)<0$ and the displayed bounds for the
+normalised distance to its zero plane. Every other test plane,
+including every supporting plane, is at normalised distance greater
+than $218804333502724690/10^{24}$. Before reaching the nearest
+plane all signs persist. For an explicit point beyond it, take
+\begin{equation}\label{eq:perturb}
+ G'=G+\frac{147366559702430976321}{10^{25}}d .
+\end{equation}
+The displacement has norm below $197488563D/10^{15}$. The reader
+finds $B_{31,33}(G')>0$ and the second row of the table. The segment
+points along the plane normal and crosses no other test plane.
+Consequently points arbitrarily close beyond the crossing already
+have the second signature. At equality the foot is $p_{31}$ and
+the support contains the entire edge, a degenerate contact.
+\end{proof}
+
+\section{A uniform layer of positive thickness}
+There is a related realisation without singular mass. For any convex
+polyhedron as above and $0<t<r=\operatorname{dist}(G,\partial P)$
+take the material within inward distance $t$ of the boundary, with
+constant \emph{volume} density there. Let $G_t$ be its centroid.
+
+\begin{lemma}\label{lem:layer}
+For this inner layer,
+$\norm{G_t-G}/D\le t/r-t^2/(3r^2)$.
+\end{lemma}
+\begin{proof}
+Write the supporting inequalities as $\ip{n_i}{x}\le h_i$ with
+unit normals. Put $P_s=\{x:\ip{n_i}{x}\le h_i-s\ \forall i\}$
+and $A(s)=\operatorname{area}(\partial P_s)$. Distance to the
+boundary inside $P$ is the smallest slack, by the inscribed ball
+criterion. Ties between distinct slacks occupy zero volume.
+Partitioning by the least slack and slicing each part normally gives
+volume $\int_0^t A(s)\,ds$ and first moment
+$\int_0^t\int_{\partial P_s} x\,dA\,ds$. The sliced patches are
+exactly the corresponding facets of $P_s$ up to null sets, even
+when a facet disappears.
+
+Translate each such patch by $s n_i$ onto its original plane. It
+lands in the original facet because for all $j$ the slack was at
+least $s$ and $\ip{n_i}{n_j}\le1$. At fixed $s$ these translated
+patches have disjoint relative interiors. Their combined first
+moment is unchanged since the sum of the outward unit normals
+weighted by facet areas of $P_s$ vanishes by the divergence theorem.
+Integrating the translated patches thus represents $G_t$ by a
+submeasure of $t\,dA$ on $\partial P$. Splitting off the missing mass,
+whose centroid if defined also lies in $P$, gives
+\[
+ \frac{\norm{G_t-G}}{D}\le
+ 1-\frac{\int_0^t A(s)\,ds}{t A(0)}.
+\]
+Now $P_s$ contains the homothetic copy of $P$ about $G$ of ratio
+$1-s/r$, by the supporting inequalities. Surface area is monotone
+under inclusion for convex polyhedra. Indeed, projection onto the
+plane perpendicular to a unit vector $u$ has area
+$\frac12\sum_i a_i|\ip{u}{n_i}|$ for facet areas $a_i$, by counting
+the front and back sheets. Averaging over $u$ gives a positive
+constant times total area. Hence $A(s)\ge(1-s/r)^2 A(0)$, giving
+the bound on integration.
+\end{proof}
+
+\begin{corollary}
+For the reference polyhedron every uniform inner layer of thickness
+$0<t\le 4.42\cdot10^{-8}D$ has the same external equilibrium features.
+\end{corollary}
+\begin{proof}
+The supporting-plane tests give $r>0.224D$, so
+$t\le4.42\cdot10^{-8}D<0.224D<r$. Thus $t/r<\rho/D$
+by Theorem~\ref{thm:radius}. The closed layer includes the whole
+outer boundary, so it has the same supporting contacts as $P$.
+Apply Lemma~\ref{lem:layer}.
+\end{proof}
+
+\input{refinements.tex}
+
+\newpage
+\section{Scope and provenance}
+The coordinates in \texttt{proof/control.xyz} specify the reference
+shell. The construction uses polar data from
+\href{https://github.com/lefttosolve2/open-math-agents/pull/219957}{Interne52105110, contribution 219957},
+following
+\href{https://github.com/lefttosolve2/open-math-agents/pull/218588}{magnusbjorklof, contribution 218588}
+and the work of Tancredi Schettini Gherardini \cite{SG}. The
+supplement gives revision identifiers and licence notices.
+
+The layer estimate keeps the outer geometry fixed. It gives no
+allowance for displaced vertices, seams, rounding, gravity gradients
+or errors in material density. Static equilibrium counts alone imply
+no particular rolling dynamics or settling time. Neither a general
+conversion from a homogeneous solid nor an optimum among uniform
+shells follows from the polar search.
+
+\section*{Author Contributions and AI Declaration}
+David S. Edgeley conceived the research direction, framed the mathematical problem and verification standards, designed and orchestrated the AI-assisted discovery and audit workflow, and selected the proofs and certificates included in this work. He takes full responsibility for the results and the text. OpenAI ChatGPT / Codex (Astra 6.3) provided substantive assistance under the author's direction by proposing arguments, writing numerical discovery and exact verification code, reviewing the literature, and drafting the manuscript. All numerical results asserted in the theorems are certified independently of the discovery software by exact integer scripts using only the Python standard library.
+
+\appendix
+\section{Verification and identification of the data}\label{sec:replay}
+The complete input is the ASCII file \texttt{proof/control.xyz}, one
+integer triple per line, with zero-based labels in file order.
+Its SHA-256 digest, split only for typography, is
+\begin{center}
+\texttt{3022d9b24e20c4b4748b867888c9a223}\\
+\texttt{6e9dc7d1aa669b4eb0e026f9695482c8}.
+\end{center}
+From the release root run \texttt{python3 -IBS proof/verify.py}. This requires
+only standard Python integer operations and its standard library.
+The digest identifies the data. The subsequent geometric checks
+establish the theorem. No input connectivity, discovery software,
+floating-point operation or external geometry library is needed.
+For comparison, in input units we obtain
+\[
+ \norm{G-(37518.49576732866,-9304.66236553419,-15739.96294574549)}_\infty
+ <10^{-10}.
+\]
+The reader prints narrower integer enclosures, counts, feature lists
+and test distances for both centres. The command
+\texttt{python3 -IBS proof/tests.py} checks rejections, a regular tetrahedron
+and a reflected, rescaled, translated and relabelled copy.
+For any further integer list use \texttt{python3 -IBS proof/verify.py FILE}.
+This mode requires a strict simplicial hull with all rows extreme and
+checks the signature. Its reported minimum over individual test
+distances is a lower guarantee for centre motion. The first-loss
+argument in Theorem~\ref{thm:radius} is specific to the reference
+data.
+
+Run \texttt{sh replay.sh} from the same root for all certificates,
+including the independent readers, perturbations and rejection tests.
+Verify the file manifest first with \texttt{sha256sum -c SHA256SUMS.txt}.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{ADDR}
+G. Alm\'adi, R. J. MacG. Dawson, G. Domokos and K. Reg\H{o}s.
+On equilibria of tetrahedra.
+\emph{Math. Intelligencer} \textbf{46} (2024), 247--254.
+\arx{2304.06984v1}.
+\doi{10.1007/s00283-023-10294-2}.
+\bibitem{BDKR}
+S. Boz\'oki, G. Domokos, F. Kov\'acs and K. Reg\H{o}s.
+Mono-unstable polyhedra with point masses have at least 8 vertices.
+\emph{Int. J. Solids Struct.} \textbf{234--235} (2022), 111276.
+Preprint under an earlier title, \arx{2103.12769v1}.
+\doi{10.1016/j.ijsolstr.2021.111276}.
+\bibitem{DK}
+G. Domokos and F. Kov\'acs.
+Conway's spiral and a discrete G\"omb\"oc with 21 point masses.
+\emph{Amer. Math. Monthly} \textbf{130} (2023), 795--807.
+\arx{2103.13727v4}.
+\doi{10.1080/00029890.2023.2241336}.
+\bibitem{DL}
+G. Domokos and Z. L\'angi.
+The robustness of equilibria on convex solids.
+\emph{Mathematika} \textbf{60} (2014), 237--256.
+\arx{1301.4031v1}. \doi{10.1112/S0025579313000181}.
+\bibitem{D}
+D. Duncan.
+A fourteen-point G\"omb\"oc and a mono-monostatic wire frame.
+Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24489757}{doi:10.5281/zenodo.24489757}.
+\bibitem{L}
+Z. L\'angi.
+A solution to some problems of Conway and Guy on monostable polyhedra.
+\emph{Bull. Lond. Math. Soc.} \textbf{54} (2022), 501--516.
+\arx{2008.02090v3}.
+\doi{10.1112/blms.12579}.
+\bibitem{SG}
+T. Schettini Gherardini.
+An explicit mono-monostatic polyhedron.
+Preprint (2026), \arx{2609.07827v1}.
+\end{thebibliography}
+\end{document}

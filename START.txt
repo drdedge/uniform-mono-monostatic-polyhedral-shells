@@ -1,0 +1,12 @@
+Uniform Mono-Monostatic Polyhedral Shells
+David S. Edgeley | ORCID 0009-0005-9120-0802 | v1.0.0
+
+Read paper/manuscript.pdf and README.md. From this directory run
+
+    sha256sum -c SHA256SUMS.txt
+    python3 -IBS proof/verify.py
+    sh replay.sh
+
+Use Python 3.12 with its standard library and a POSIX shell. The two-file
+reference proof uses only proof/verify.py and proof/control.xyz.
+The full run ends with "Uniform shell study passed". See REPLAY.txt.

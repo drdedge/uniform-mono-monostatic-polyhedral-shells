@@ -1,0 +1,19 @@
+Uniform Mono-Monostatic Polyhedral Shells
+Copyright 2026 David S. Edgeley
+
+Code (SPDX-License-Identifier: Apache-2.0)
+The original Python and shell programs are licensed under the Apache
+License, Version 2.0. You may use them only in compliance with that
+licence. Its full text is in proof/LICENSE-seeds and is also available
+at https://www.apache.org/licenses/LICENSE-2.0.
+
+Manuscript, figures and certificates (SPDX-License-Identifier: CC-BY-4.0)
+The original paper, its LaTeX sources, figures, documentation and
+mathematical certificates are licensed under Creative Commons
+Attribution 4.0 International. See proof/CC-BY-4.0.txt and
+https://creativecommons.org/licenses/by/4.0/. Credit David S. Edgeley,
+name the work, link the source and licence, and indicate changes.
+
+Third-party materials retain their own terms. See THIRD_PARTY_LICENSES.md,
+NOTICE, proof/LICENSE-seed and proof/LICENSE-seeds. These licences apply
+by component. No warranty is given, subject to the applicable terms.

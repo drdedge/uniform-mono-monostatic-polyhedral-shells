@@ -1,0 +1,21 @@
+{
+  "title": "Uniform Mono-Monostatic Polyhedral Shells",
+  "version": "v1.0.0",
+  "creators": [
+    {
+      "name": "Edgeley, David S.",
+      "orcid": "0009-0005-9120-0802"
+    }
+  ],
+  "description": "<p>We give integer convex polyhedra whose uniform boundary mass yields exactly one stable equilibrium, one unstable equilibrium and no saddles. The 269-vertex reference shell has a fixed-shape centre radius of about 1.975 × 10<sup>−7</sup> of its diameter and a simultaneous vertex-error radius of about 2.799 × 10<sup>−9</sup>. Separate examples reduce the counts to 259 vertices or 375 facets and show that the two robustness rankings can reverse. A single rational 8,368-facet body works for every probability mixture of volume and area mass.</p><p>The archive contains the manuscript, figures, certificates and reproducible verification scripts. The code is licensed under Apache-2.0. The manuscript, figures and original certificates are licensed under CC-BY-4.0. Third-party terms are retained in the accompanying notices.</p><p><strong>Author Contributions and AI Declaration</strong></p><p>David S. Edgeley conceived the research direction, framed the mathematical problem and verification standards, designed and orchestrated the AI-assisted discovery and audit workflow, and selected the proofs and certificates included in this work. He takes full responsibility for the results and the text. OpenAI ChatGPT / Codex (Astra 6.3) provided substantive assistance under the author's direction by proposing arguments, writing numerical discovery and exact verification code, reviewing the literature, and drafting the manuscript. All numerical results asserted in the theorems are certified independently of the discovery software by exact integer scripts using only the Python standard library.</p>",
+  "license": "cc-by-4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "keywords": [
+    "convex polyhedra",
+    "static equilibria",
+    "uniform surface density",
+    "mono-monostatic shells",
+    "computational geometry"
+  ]
+}

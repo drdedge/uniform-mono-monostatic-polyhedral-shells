@@ -1,0 +1,221 @@
+\section{Moving the vertices and recomputing the mass centre}
+\label{sec:movement}
+Allow each labelled vertex $p_i$ to move by a vector $u_i$.
+Take the new convex hull and put uniform surface density on its
+entire boundary. Let $R$ be the infimum of $\max_i\norm{u_i}/D$
+over perturbations for which the full-dimensional mono-monostatic
+shell property fails. Here $D$ always refers to the original hull.
+
+\begin{theorem}\label{thm:geometry}
+For the reference polyhedron,
+\[
+  2799227\cdot 10^{-15}\le R <2799228\cdot10^{-15}.
+\]
+The closed product of balls at the lower bound preserves every
+incidence and every local equilibrium sign. An example below the
+upper bound preserves the incidences but adds a saddle on $(31,33)$
+and an unstable vertex at $31$.
+\end{theorem}
+\begin{proof}
+We use \texttt{scripts/bounds.py}. The
+supplement \texttt{TOLERANCE.md} specifies the integer rounding of
+the following bounds, including first-order cancellations. Use units
+in which all input coordinates have been multiplied by $10^{20}$.
+Let $r$ bound each displacement in these units. On a triangle $abc$
+write $N=(b-a)\times(c-a)$ and $w=\norm N$. The linear part of
+$\Delta N$ is the cyclic sum of $u_a\times(b-c)$. Consequently
+$B=r\operatorname{perimeter}(abc)+4r^2$ bounds both $\norm{\Delta N}$
+and $|\Delta w|$. For every fourth point $d$, the linear change
+of the support determinant is bounded by $r$ times the sum of
+the four doubled triangle areas of $abcd$. Its remaining terms are
+bounded by $4r^2(\norm{b-a}+\norm{c-a}+\norm{d-a}+2r)$ by multilinearity.
+These estimates or direct product bounds keep all facet supports strict.
+
+To control the mass centre, let $q$ be the rounded centre computed
+with weights $m=\lfloor w\rfloor$, $W=\sum m$. The exact gradient of
+$w$ at $a$ is $(b-c)\times N/w$. The error after linearising $w$ is
+at most $4r^2+B^2/(2w)$ since
+\[
+ 2w\Delta w-2\ip{N}{\Delta N}
+ =\norm{\Delta N}^2-(\Delta w)^2 .
+\]
+Expand the new first moment about $q$ using these gradients.
+Group terms multiplying the same $u_i$ before taking norms.
+Specifically, for $t=a+b+c-3q$ the matrix $J_a$ sums
+$t\lfloor(b-c)\times N/m\rfloor^{\mathsf T}+mI$ over triangles at $a$.
+The resulting enclosure has the form
+\[
+ 3W(G_{\rm new}-q)=\sum_i J_i u_i + e,\qquad \norm e\le L_* .
+\]
+The bound $L_*$ includes weight and gradient rounding, the change
+of denominator and the quadratic remainder. For $d=b-a$ and $z=q-a$
+the corresponding linear coefficient at vertex $i$ for the endpoint
+test multiplied by $3W$ is
+\[
+ v_i=J_i^{\mathsf T}d+
+ 3W\big(\mathbf 1_{i=b}z-\mathbf 1_{i=a}(z+d)\big).
+\]
+With $h$ bounding $\norm{G_{\rm new}-q}$, the endpoint error is at most
+$(r\sum_i\norm{v_i}+L_*\norm d)/(3W)+2r(r+h)$.
+Expansion of $\ip N{d\times z}$ gives the side bounds in the supplement.
+At the lower radius all errors are strictly below the corresponding
+absolute nominal values.
+
+For the upper example take $(a,b)=(p_{31},p_{33})$. With
+$k=2799228$ and $D_+=1+\lfloor D\rfloor$ in scaled units, take
+\[
+ u_i=\left\lfloor
+ \frac{(1000k-1)D_+v_i}{10^{18}(1+\lfloor\norm{v_i}\rfloor)}
+ \right\rfloor .
+\]
+The supplementary replay checks each length by squaring and
+reconstructs this integer hull, its surface centroid and the stated
+equilibrium changes independently of the linearisation.
+\end{proof}
+
+\subsection{Optimising the two radii separately}
+Repeating the search with different objectives reverses the order
+of two shells of the same size. For fixed-geometry robustness we
+enlarge signed distances of critical tests and of selected exclusions
+for the remaining features. For vertex robustness, divide local
+margins by estimates of the sums of the norms of their vertex
+gradients, and include the support inequalities. The exact checks
+use the recovered integers and the error bounds above.
+The table gives outward bounds, each in units of $10^{-6}$, for
+the fixed-shape radius $\rho/D$ and the vertex radius $R$.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Supplementary input & Vertices & $10^6\rho/D$ & $10^6R$\\
+\midrule
+\texttt{data/robust269.xyz} &269& $[63.49,63.50)$ & $[0.001,0.907)$\\
+\texttt{data/geometry269.xyz} &269& $[17.16,17.17)$ & $[2.85,2.93)$\\
+\texttt{data/robust331.xyz} &331& $[512.96,512.97)$ & $[0.00019,3.785)$\\
+\texttt{data/geometry331.xyz} &331& $[94.93,94.94)$ & $[10.5,11.0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each vertex count, the first shell tolerates larger centre displacements
+and the second tolerates larger vertex displacements, even allowing for the gaps in the
+bounds. The first shell's adverse perturbation changes some facets,
+as the model permits. The second shell's example retains the same
+facets. In every case we verify the upper bound by reclassification.
+For fixed geometry a single negative test at an excluded feature
+suffices for the lower bound, even when another sign could change.
+Even a degenerate contact requires all weak inequalities of its
+feature. The centre and vertex tolerances are separate guarantees.
+
+\subsection{Smaller integer shells}
+\label{sec:reduced}
+\begin{theorem}
+The following integer hulls with uniform boundary mass have exactly
+the indicated stable facet and unstable vertex, without saddles or
+degeneracies. In particular $C^2(1,1)\le1266$.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+File in \texttt{data/} & $V$ & $E$ & $F$ & Stable & Unstable\\
+\midrule
+\texttt{small259.xyz} &259&771&514&$13,81,258$&258\\
+\texttt{poly376.xyz} &259&633&376&$13,81,258$&258\\
+\texttt{poly375.xyz} &260&633&375&$13,81,259$&259\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+Further deletion, contraction and refitting yield the simplicial
+example. For the polygonal examples we merge groups of nearly
+coplanar triangles, impose coplanarity in the optimisation and
+recover integer points on the common planes. These steps only
+produce candidates. For each maximal supporting plane find the
+complete set of rows attaining equality. Order these rows by
+requiring every directed side to have every other row of the
+polygon strictly to its left as viewed from outside. Each polygon
+closes and every side occurs in reverse on another polygon.
+Thus the list exhausts the boundary by connectivity of the facet
+adjacency graph. Every row occurs as a strict polygon corner.
+The 375-facet case has 313 triangles, 35 quadrilaterals, 15 pentagons,
+five hexagons, four heptagons, one octagon, one 19-gon and one 27-gon.
+
+Use fans only to integrate the surface moments. The tests
+\eqref{eq:flags} still apply on the actual boundary sides with one
+outward normal per polygon. All tests are strict. From the release root, \texttt{python3 -IBS scripts/replay.py} checks the
+simplicial cases and \texttt{python3 -IBS scripts/polygons.py} checks both
+polygonal hulls directly from the coordinates. The latter two
+each give $2(V+F-2)=1266$.
+\end{proof}
+
+\newpage
+\subsection{One body for two mass laws}
+Use the first three entries $n_i$ of each plane row in
+\texttt{data/shell.xz}, derived from the directions of
+\href{https://github.com/lefttosolve2/open-math-agents/pull/218494}{tarnhold,
+contribution 218494}. Take $h_i$ in order from \texttt{transfer/joint.txt}.
+Labels start at zero. Vertex labels index the plane triples in
+the compressed file. Distances below are in the input units.
+
+\begin{theorem}\label{thm:joint}
+The rational polyhedron $P=\{x:\ip{n_i}x\le h_i\}$ has
+$16\,732$ vertices, $25\,098$ edges and $8\,368$ facets.
+Its uniform volume and area centroids $g$ and $s$ are distinct.
+For $0\le t\le1$, every centre within $1320/10^6$ of
+$(1-t)g+ts$ gives precisely two equilibria, both nondegenerate.
+Facet 0 is stable and vertex 2651 unstable.
+
+Independently translate each plane parallel to itself by signed
+distance of magnitude at most $\epsilon=10030273/10^{15}$.
+The incidences persist. With both centroids recomputed, the same
+conclusion holds with centre radius $1/1000$ for all $t$.
+\end{theorem}
+\begin{proof}
+The reader \texttt{transfer/mixture.py} solves the indicated triples
+and verifies every support. Each vertex is simple and every incident
+edge has its other endpoint in the list. Connectivity of the vertex
+graph and the absence of unbounded edges give completeness.
+Triangulating facets and coning to zero yields disjoint interval
+boxes for $g$ and $s$. All tests are affine in the centre. For each
+required inequality the reader verifies a positive margin greater
+than $1320/10^6$ at both ends, after dividing by the test normal's
+length. For each excluded feature it verifies a common negative
+inequality with that clearance. Convexity gives the entire segment
+plus the ball. The polynomial reader \texttt{transfer/homotopy.py}
+checks the segment independently.
+
+For a vertex triple the intersection is linear in the three
+offsets. The slack at the opposite plane of an adjacent triple
+therefore has a minimum on the error box given by subtracting
+$\epsilon$ times the sum of the absolute coefficients in unit-normal
+coordinates. The reader \texttt{transfer/offsets.py} checks strict
+positivity across every adjacent pair. This preserves the normal
+fan by convexity of the piecewise linear support function.
+Cramer's rule bounds vertex motion by $12000\epsilon$.
+The slab and edge-strip estimates of \texttt{transfer/OFFSETS.md}
+bound both centroid motions by $18\epsilon$ along this path.
+All unit test directions are fixed. Subtracting $12018\epsilon$
+from $1320/10^6$ leaves more than $1/1000$.
+\end{proof}
+
+\subsection{Local correction and limits of transfer}
+Write $W=s-g$. For a polytope whose volume centroid gives strict
+classification, small asymmetric vertex cuts can realise every
+discrepancy in a neighbourhood of $W$ while preserving the solid
+counts. Compare the volume-moment corrections of \cite[\S4.1]{L}.
+At depth $d$ the area change starts at order $d^2$ and the volume
+change at order $d^3$. Choosing squared depths by positive barycentric
+weights makes the new discrepancy
+$W+\tau z/(1-\tau)+e(z)$ for $z$ in a fixed ball of radius $a$
+about zero, with continuous error uniformly $O(\tau^{3/2})$.
+Brouwer's theorem gives a matching centre if
+$\norm W+\sup_z\norm{e(z)}\le a\tau/(1-\tau)$ under the cut
+conditions of \texttt{transfer/TRUNCATIONS.md}. This local result
+does not guarantee that zero is attainable for every solid.
+
+In fact, the solids given by \texttt{data/granaria112.txt} and
+\texttt{data/oceanswave188.txt}, with the corresponding
+\texttt{.tri} files,
+both have $(1,0,1)$ for volume mass. Their surface signatures
+are $(30,88,60)$ and $(67,125,60)$. Even the polars about their
+volume centroids have at least 65 and 101 unstable vertices,
+respectively, under area weighting. The reader
+\texttt{transfer/polar.py} verifies these obstructions.

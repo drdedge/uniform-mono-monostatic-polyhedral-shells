@@ -1,0 +1,20 @@
+supports.txt
+V E F 16732 25098 8368
+all t in [0,1], displacement <= 10/1000000, stable [0], saddles [], unstable [2651]
+joint.txt
+V E F 16732 25098 8368
+all t in [0,1], displacement <= 1320/1000000, stable [0], saddles [], unstable [2651]
+nominal shell centroid norm < 1/1000
+rejected duplicate cone, corrupted middle coefficient, excessive radius
+nominal inner radius > 89/100, outer radius < 9/8
+fan loss in (10030273, 10030274) times 10^-15, vertex 15863 plane 8100
+through the lower bound: unchanged incidence, both laws and all mixtures, residual centre radius 1/1000
+granaria112 h 2 V E F 220 330 112 S H U (30, 88, 60)
+granaria112 h 3 V E F 220 330 112 S H U (1, 0, 1)
+granaria112 polar shell, at least 65 unstable, including [0, 3]
+oceanswave188 h 2 V E F 372 558 188 S H U (67, 125, 60)
+oceanswave188 h 3 V E F 372 558 188 S H U (1, 0, 1)
+oceanswave188 polar shell, at least 101 unstable, including [0, 2]
+centre box in 1e-12 units [(-100122877, -100122876), (292453745, 292453746), (-516987904, -516987903)]
+centre box in 1e-12 units [(91346733, 91346734), (-249268357, -249268356), (439839874, 439839875)]
+joint.txt 16732 25098 8368 [('S', 0), ('U', 2651)] no saddles, segment + ball of radius 1320 / 1000000
